@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phôi Thẻ Sinh Viên – UTC2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #ececf1;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  /* ================= FORM NHẬP LIỆU ================= */
+  .form-container {
+    width: 340px;
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    flex-shrink: 0;
+  }
+  .form-container h3 {
+    margin: 0 0 14px;
+    color: #0b3366;
+    font-size: 16px;
+  }
+  .form-group { margin-bottom: 9px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #333;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .form-group input[type="file"] {
+    padding: 5px;
+    background: #f8fafc;
+  }
+  .form-group input:focus {
+    outline: none;
+    border-color: #0056b3;
+  }
+  .btn-print {
+    width: 100%;
+    padding: 11px;
+    margin-top: 14px;
+    background: #0056b3;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-print:hover { background: #004494; }
+  .hint {
+    font-size: 11px;
+    color: #555;
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+  .hint code {
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* ================= GIAO DIỆN THẺ ================= */
+  .card-wrapper {
+    padding: 18px;
+    background: #d5d5dc;
+    border-radius: 10px;
+    height: fit-content;
+    flex-shrink: 0;
+  }
+
+  /* Tỉ lệ chuẩn CR80 (85.6mm x 53.98mm) -> 500 x 315 px */
+  .card {
+    width: 500px;
+    height: 315px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.22);
+    background: #ffffff;
+    font-family: 'Roboto', 'Segoe UI', Tahoma, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 1. NỀN THÂN THẺ CHUYỂN SẮC TRẮNG -> XANH DƯƠNG */
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f8fcff 34%,
+      #d9eff9 56%,
+      #8acae7 78%,
+      #4da8d6 93%,
+      #2d8dc2 100%
+    );
+  }
+
+  /* 2. NỀN XANH PHẦN HEADER TRƯỜNG (nằm dưới bg.png để trống đồng tràn lên) */
+  .card-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 2;
+    background: linear-gradient(90deg, #52b3e6 0%, #64bee9 50%, #48a7dc 100%);
+  }
+
+  /* 3. HỌA TIẾT TRỐNG ĐỒNG (bg.png) TRÀN CẢ LÊN PHẦN HEADER */
+  .card-watermark {
+    position: absolute;
+    top: 52%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 350px;
+    object-fit: contain;
+    opacity: 0.58;
+    mix-blend-mode: multiply;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* 4. ĐƯỜNG CHỈ XANH - ĐỎ NẰM DƯỚI HEADER, TRÊN CHỮ "THẺ SINH VIÊN" */
+  .card-header-divider {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 5;
+    background: linear-gradient(
+      90deg,
+      #00529b 0%,
+      #0059a8 62%,
+      #7c1e38 74%,
+      #b91029 85%,
+      #a10c21 100%
+    );
+  }
+
+  /* 5. NỘI DUNG HEADER (LOGO + TÊN TRƯỜNG) */
+  .card-header-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 6;
+  }
+
+  .card-logo {
+    position: absolute;
+    left: 28px;
+    top: 9px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent;
+  }
+  .card-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    display: block;
+  }
+
+  .card-header-text {
+    position: absolute;
+    left: 96px;
+    right: 16px;
+    top: 17px;
+    text-align: center;
+    color: #0d3666;
+  }
+  .card-header-text .line1 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+  .card-header-text .line2 {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 6px;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+  }
+
+  /* 6. TIÊU ĐỀ THẺ */
+  .card-title {
+    position: absolute;
+    top: 89px;
+    left: 144px;
+    width: 256px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #163b69;
+    letter-spacing: 0.4px;
+    z-index: 6;
+  }
+
+  /* 7. CHIP VÀNG (không cắt góc, mép phải khớp mép phải ảnh thẻ) */
+  .chip-icon {
+    position: absolute;
+    left: 51px;
+    top: 93px;
+    width: 74px;
+    height: 74px;
+    z-index: 6;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .chip-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* 8. ẢNH CHÂN DUNG 3x4 (mép dưới thẳng hàng VALID FROM) */
+  .photo-box {
+    position: absolute;
+    left: 20px;
+    top: 158px;
+    width: 105px;
+    height: 136px;
+    background: #67bae6;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    z-index: 6;
+  }
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* 9. KHỐI THÔNG TIN SINH VIÊN */
+  .info-block {
+    position: absolute;
+    left: 138px;
+    top: 129px;
+    right: 16px;
+    z-index: 6;
+    font-size: 13.5px;
+    line-height: 21.5px;
+    color: #123661;
+  }
+  .info-row {
+    display: flex;
+    align-items: baseline;
+  }
+  .info-label {
+    width: 77px;
+    flex-shrink: 0;
+    font-weight: 400;
+    color: #1e4470;
+  }
+  .info-value {
+    font-weight: 700;
+    color: #10325d;
+    text-transform: uppercase;
+    letter-spacing: 0.1px;
+  }
+
+  /* 10. DÃY SỐ THẺ */
+  .card-number {
+    position: absolute;
+    left: 138px;
+    top: 251px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0e3a66;
+    letter-spacing: 0.45px;
+    z-index: 6;
+    white-space: nowrap;
+  }
+
+  /* 11. VALID FROM & GOOD THRU */
+  .dates {
+    position: absolute;
+    left: 138px;
+    top: 281px;
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    color: #10325d;
+    z-index: 6;
+    white-space: nowrap;
+  }
+  .dates .date-label {
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+  }
+  .dates .date-val {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-left: 2px;
+  }
+
+  /* 12. DẢI MÀU XANH - ĐỎ ĐÁY THẺ */
+  .card-bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 11px;
+    z-index: 10;
+    background: linear-gradient(
+      90deg,
+      #004b91 0%,
+      #0056a6 64%,
+      #7c1a34 75%,
+      #bc0e27 85%,
+      #a10a1f 100%
+    );
+  }
+
+  /* ================= IN ẤN (A4 + CANH GIỮA CHUẨN CR80) ================= */
+  @media print {
+    @page { size: A4; margin: 0; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 210mm;
+      height: 297mm;
+      background: #fff;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .form-container, .btn-print, .hint { display: none !important; }
+
+    .card-wrapper {
+      flex: 0 0 auto;
+      width: 85.6mm;
+      height: 53.98mm;
+      margin: 0;
+      padding: 0;
+      background: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3mm;
+    }
+
+    .card {
+      width: 500px;
+      height: 315.3px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scale(0.64705);
+      transform-origin: top left;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- FORM NHẬP LIỆU -->
+  <div class="form-container">
+    <h3>Nhập thông tin sinh viên</h3>
+
+    <div class="form-group">
+      <label>Ảnh thẻ sinh viên (3x4)</label>
+      <input type="file" id="inp-photo" accept="image/*" onchange="loadImage(event, 'out-photo', true)">
+    </div>
+    <div class="form-group">
+      <label>Logo trường (tự nhận logo.png / logo.jpg)</label>
+      <input type="file" id="inp-logo" accept="image/*" onchange="loadImage(event, 'out-logo', false)">
+    </div>
+    <div class="form-group">
+      <label>Họ và Tên</label>
+      <input type="text" id="inp-name" value="PHẠM TÂN TIẾN" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>Ngày sinh</label>
+      <input type="text" id="inp-dob" value="17/01/2003" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>Lớp</label>
+      <input type="text" id="inp-class" value="CQ.62.KIENTRUC" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>Khóa học</label>
+      <input type="text" id="inp-course" value="2021-2026" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>Mã SV</label>
+      <input type="text" id="inp-id" value="625101K022" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>Số thẻ</label>
+      <input type="text" id="inp-cardnum" value="9704 1502 1031 9227" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>VALID FROM</label>
+      <input type="text" id="inp-valid" value="12/21" oninput="updateCard()">
+    </div>
+    <div class="form-group">
+      <label>GOOD THRU</label>
+      <input type="text" id="inp-goodthru" value="12/27" oninput="updateCard()">
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ IN THẺ (CHUẨN 85.6 x 54mm)</button>
+
+    <div class="hint">
+      <b>Đặt cùng thư mục với file HTML:</b><br>
+      - <code>logo.png</code> (hoặc <code>logo.jpg</code>)<br>
+      - <code>bg.png</code> (Họa tiết trống đồng)<br>
+      - <code>chip.png</code> (Chip vàng nền trong)<br>
+      - <code>avatar.jpg</code> (hoặc chọn ảnh trực tiếp ở ô trên)
+    </div>
+  </div>
+
+  <!-- GIAO DIỆN THẺ -->
+  <div class="card-wrapper">
+    <div class="card">
+
+      <!-- Lớp 1-3: Nền chuyển sắc, nền header xanh, trống đồng tràn lên header -->
+      <div class="card-bg"></div>
+      <div class="card-header-bg"></div>
+      <img src="bg.png" class="card-watermark" alt="" onerror="this.style.display='none'">
+
+      <!-- Lớp 5: Đường chỉ xanh - đỏ dưới header -->
+      <div class="card-header-divider"></div>
+
+      <!-- Lớp 6: Logo + Tên trường -->
+      <div class="card-header-content">
+        <div class="card-logo">
+          <img id="out-logo" src="logo.png" alt="Logo UTC" onerror="handleLogoFallback(this)">
+        </div>
+        <div class="card-header-text">
+          <div class="line1">TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI</div>
+          <div class="line2">PHÂN HIỆU TẠI TP. HỒ CHÍ MINH</div>
+        </div>
+      </div>
+
+      <!-- Tiêu đề -->
+      <div class="card-title">THẺ SINH VIÊN</div>
+
+      <!-- Chip vàng -->
+      <div class="chip-icon">
+        <img src="chip.png" alt="Chip" onerror="this.style.display='none'">
+      </div>
+
+      <!-- Ảnh thẻ 3x4 -->
+      <div class="photo-box">
+        <img id="out-photo" src="avatar.jpg" alt="Ảnh thẻ"
+             onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='block';">
+        <span id="photo-placeholder" style="display:none;">CHỌN ẢNH<br>THẺ 3x4</span>
+      </div>
+
+      <!-- Thông tin sinh viên -->
+      <div class="info-block">
+        <div class="info-row">
+          <div class="info-label">Họ &amp; Tên:</div>
+          <div class="info-value" id="out-name">PHẠM TÂN TIẾN</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Ngày sinh:</div>
+          <div class="info-value" id="out-dob">17/01/2003</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Lớp:</div>
+          <div class="info-value" id="out-class">CQ.62.KIENTRUC</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Khóa học:</div>
+          <div class="info-value" id="out-course">2021-2026</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Mã SV:</div>
+          <div class="info-value" id="out-id">625101K022</div>
+        </div>
+      </div>
+
+      <!-- Số thẻ -->
+      <div class="card-number" id="out-cardnum">9704 1502 1031 9227</div>
+
+      <!-- Ngày hiệu lực -->
+      <div class="dates">
+        <div><span class="date-label">VALID FROM:</span><span class="date-val" id="out-valid">12/21</span></div>
+        <div><span class="date-label">GOOD THRU:</span><span class="date-val" id="out-goodthru">12/27</span></div>
+      </div>
+
+      <!-- Dải màu xanh - đỏ đáy thẻ -->
+      <div class="card-bottom-bar"></div>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function updateCard() {
+      const map = {
+        'out-name':     'inp-name',
+        'out-dob':      'inp-dob',
+        'out-class':    'inp-class',
+        'out-course':   'inp-course',
+        'out-id':       'inp-id',
+        'out-cardnum':  'inp-cardnum',
+        'out-valid':    'inp-valid',
+        'out-goodthru': 'inp-goodthru'
+      };
+      for (const outId in map) {
+        document.getElementById(outId).textContent =
+          document.getElementById(map[outId]).value;
+      }
+    }
+
+    function handleLogoFallback(img) {
+      if (!img.dataset.triedJpg) {
+        img.dataset.triedJpg = '1';
+        img.src = 'logo.jpg';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    function loadImage(event, targetId, hidePlaceholder) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(targetId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        if (hidePlaceholder) {
+          document.getElementById('photo-placeholder').style.display = 'none';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
