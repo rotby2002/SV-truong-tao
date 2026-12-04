@@ -59,19 +59,22 @@
     outline: none;
     border-color: #0056b3;
   }
-  .btn-print {
+  .btn-print, .btn-random {
     width: 100%;
     padding: 11px;
-    margin-top: 14px;
-    background: #0056b3;
-    color: #fff;
+    margin-top: 10px;
     border: none;
     border-radius: 5px;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    transition: 0.2s;
   }
+  .btn-print { background: #0056b3; color: #fff; }
   .btn-print:hover { background: #004494; }
+  .btn-random { background: #e67e22; color: #fff; margin-top: 14px; }
+  .btn-random:hover { background: #d35400; }
+  
   .hint {
     font-size: 11px;
     color: #555;
@@ -123,7 +126,7 @@
     );
   }
 
-  /* 2. NỀN XANH PHẦN HEADER TRƯỜNG (nằm dưới bg.png để trống đồng tràn lên) */
+  /* 2. NỀN XANH PHẦN HEADER TRƯỜNG */
   .card-header-bg {
     position: absolute;
     top: 0;
@@ -134,7 +137,7 @@
     background: linear-gradient(90deg, #52b3e6 0%, #64bee9 50%, #48a7dc 100%);
   }
 
-  /* 3. HỌA TIẾT TRỐNG ĐỒNG (bg.png) TRÀN CẢ LÊN PHẦN HEADER */
+  /* 3. HỌA TIẾT TRỐNG ĐỒNG */
   .card-watermark {
     position: absolute;
     top: 52%;
@@ -149,7 +152,7 @@
     pointer-events: none;
   }
 
-  /* 4. ĐƯỜNG CHỈ XANH - ĐỎ NẰM DƯỚI HEADER, TRÊN CHỮ "THẺ SINH VIÊN" */
+  /* 4. ĐƯỜNG CHỈ XANH - ĐỎ */
   .card-header-divider {
     position: absolute;
     top: 76px;
@@ -167,7 +170,7 @@
     );
   }
 
-  /* 5. NỘI DUNG HEADER (LOGO + TÊN TRƯỜNG) */
+  /* 5. NỘI DUNG HEADER */
   .card-header-content {
     position: absolute;
     top: 0;
@@ -233,7 +236,7 @@
     z-index: 6;
   }
 
-  /* 7. CHIP VÀNG (không cắt góc, mép phải khớp mép phải ảnh thẻ) */
+  /* 7. CHIP VÀNG */
   .chip-icon {
     position: absolute;
     left: 51px;
@@ -251,7 +254,7 @@
     display: block;
   }
 
-  /* 8. ẢNH CHÂN DUNG 3x4 (mép dưới thẳng hàng VALID FROM) */
+  /* 8. ẢNH CHÂN DUNG 3x4 */
   .photo-box {
     position: absolute;
     left: 20px;
@@ -359,7 +362,7 @@
     );
   }
 
-  /* ================= IN ẤN (A4 + CANH GIỮA CHUẨN CR80) ================= */
+  /* ================= IN ẤN ================= */
   @media print {
     @page { size: A4; margin: 0; }
 
@@ -378,7 +381,7 @@
       print-color-adjust: exact;
     }
 
-    .form-container, .btn-print, .hint { display: none !important; }
+    .form-container, .btn-print, .btn-random, .hint { display: none !important; }
 
     .card-wrapper {
       flex: 0 0 auto;
@@ -411,6 +414,8 @@
   <!-- FORM NHẬP LIỆU -->
   <div class="form-container">
     <h3>Nhập thông tin sinh viên</h3>
+
+    <button class="btn-random" onclick="randomizeData()">🎲 RANDOM THÔNG TIN</button>
 
     <div class="form-group">
       <label>Ảnh thẻ sinh viên (3x4)</label>
@@ -468,15 +473,11 @@
   <div class="card-wrapper">
     <div class="card">
 
-      <!-- Lớp 1-3: Nền chuyển sắc, nền header xanh, trống đồng tràn lên header -->
       <div class="card-bg"></div>
       <div class="card-header-bg"></div>
       <img src="bg.png" class="card-watermark" alt="" onerror="this.style.display='none'">
-
-      <!-- Lớp 5: Đường chỉ xanh - đỏ dưới header -->
       <div class="card-header-divider"></div>
 
-      <!-- Lớp 6: Logo + Tên trường -->
       <div class="card-header-content">
         <div class="card-logo">
           <img id="out-logo" src="logo.png" alt="Logo UTC" onerror="handleLogoFallback(this)">
@@ -487,22 +488,18 @@
         </div>
       </div>
 
-      <!-- Tiêu đề -->
       <div class="card-title">THẺ SINH VIÊN</div>
 
-      <!-- Chip vàng -->
       <div class="chip-icon">
         <img src="chip.png" alt="Chip" onerror="this.style.display='none'">
       </div>
 
-      <!-- Ảnh thẻ 3x4 -->
       <div class="photo-box">
         <img id="out-photo" src="avatar.jpg" alt="Ảnh thẻ"
              onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='block';">
         <span id="photo-placeholder" style="display:none;">CHỌN ẢNH<br>THẺ 3x4</span>
       </div>
 
-      <!-- Thông tin sinh viên -->
       <div class="info-block">
         <div class="info-row">
           <div class="info-label">Họ &amp; Tên:</div>
@@ -526,16 +523,13 @@
         </div>
       </div>
 
-      <!-- Số thẻ -->
       <div class="card-number" id="out-cardnum">9704 1502 1031 9227</div>
 
-      <!-- Ngày hiệu lực -->
       <div class="dates">
         <div><span class="date-label">VALID FROM:</span><span class="date-val" id="out-valid">12/21</span></div>
         <div><span class="date-label">GOOD THRU:</span><span class="date-val" id="out-goodthru">12/27</span></div>
       </div>
 
-      <!-- Dải màu xanh - đỏ đáy thẻ -->
       <div class="card-bottom-bar"></div>
 
     </div>
@@ -543,6 +537,23 @@
 
   <!-- JAVASCRIPT -->
   <script>
+    // Mảng dữ liệu Random
+    const ho = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý", "Đinh", "Trương", "Cao", "Mai"];
+    const dem = ["Văn", "Thị", "Minh", "Hoàng", "Ngọc", "Thanh", "Quốc", "Gia", "Thu", "Anh", "Đức", "Hữu", "Xuân", "Hồng", "Kim", "Bảo", "Đình", "Phương", "Khánh", "Tuấn"];
+    const ten = ["An", "Bình", "Châu", "Dũng", "Dung", "Đạt", "Hà", "Hải", "Hiếu", "Hoa", "Hùng", "Huy", "Khánh", "Lan", "Linh", "Long", "Mai", "Nam", "Nga", "Ngọc", "Nhung", "Phong", "Phúc", "Quân", "Quỳnh", "Sơn", "Tâm", "Thảo", "Thắng", "Thành", "Tiến", "Toàn", "Trang", "Tuấn", "Tú", "Uyên", "Vân", "Việt", "Yến"];
+    
+    // Danh sách mã ngành (đã lọc trùng QLXD)
+    const majors = [
+      "KIENTRUC", "QLXD", "KTCĐT", "KTXD", "GTCC", "LOGISTICS", 
+      "TC-NH", "KTTH", "QTKD", "QTDL&LH", "KTĐ", "CNTT", 
+      "KTVTAI", "CKĐL", "KTOTO", "TĐHĐK", "KTĐTVT", "KTMT"
+    ];
+
+    // Hàm lấy số nguyên random trong khoảng [min, max]
+    function getRandomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
     function updateCard() {
       const map = {
         'out-name':     'inp-name',
@@ -582,6 +593,62 @@
         }
       };
       reader.readAsDataURL(file);
+    }
+
+    // Hàm Random chính
+    function randomizeData() {
+      // Lấy năm hiện tại của thời gian thực
+      const currentYear = new Date().getFullYear();
+
+      // 1. Random Khoá học (Từ 2020 đến năm hiện tại)
+      const startYear = getRandomInt(2020, currentYear);
+      const endYear = startYear + 5; // 6 năm học (VD: 2021 -> 2026)
+      
+      // 2. Mã niên khoá (xx) = Năm bắt đầu - 1959
+      const yearCode = startYear - 1959;
+      
+      // 3. Random Họ & Tên
+      const fullName = ho[getRandomInt(0, ho.length-1)] + " " + 
+                       dem[getRandomInt(0, dem.length-1)] + " " + 
+                       ten[getRandomInt(0, ten.length-1)];
+      
+      // 4. Random Ngày sinh (Năm sinh = Năm bắt đầu - 18 +- 1)
+      const birthYear = startYear - 18 + getRandomInt(-1, 1);
+      const birthMonth = getRandomInt(1, 12);
+      const birthDay = getRandomInt(1, 28);
+      const dob = `${String(birthDay).padStart(2,'0')}/${String(birthMonth).padStart(2,'0')}/${birthYear}`;
+      
+      // 5. Random Lớp
+      const major = majors[getRandomInt(0, majors.length-1)];
+      const className = `CQ.${yearCode}.${major}`;
+      
+      // 6. Random Mã SV (xx510zzzzz)
+      const idSuffix = String(getRandomInt(0, 99999)).padStart(5, '0');
+      const studentId = `${yearCode}510${idSuffix}`;
+      
+      // 7. Random Số thẻ (9704 1502 1zzz zzzz)
+      const c1 = String(getRandomInt(0, 999)).padStart(3, '0');
+      const c2 = String(getRandomInt(0, 9999)).padStart(4, '0');
+      const cardNum = `9704 1502 1${c1} ${c2}`;
+      
+      // 8. VALID FROM (12/XX - XX là năm bắt đầu)
+      const valid = `12/${String(startYear % 100).padStart(2, '0')}`;
+      
+      // 9. GOOD THRU (12/XX - XX là năm kết thúc + 1)
+      const goodthru = `12/${String((endYear + 1) % 100).padStart(2, '0')}`;
+      
+      // Gán dữ liệu vào form
+      document.getElementById('inp-name').value = fullName;
+      document.getElementById('inp-dob').value = dob;
+      document.getElementById('inp-class').value = className;
+      document.getElementById('inp-course').value = `${startYear}-${endYear}`;
+      document.getElementById('inp-id').value = studentId;
+      document.getElementById('inp-cardnum').value = cardNum;
+      document.getElementById('inp-valid').value = valid;
+      document.getElementById('inp-goodthru').value = goodthru;
+      
+      // Cập nhật lên thẻ
+      updateCard();
     }
   </script>
 </body>
