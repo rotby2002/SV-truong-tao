@@ -59,7 +59,9 @@
     outline: none;
     border-color: #0056b3;
   }
-  .btn-print, .btn-random {
+  
+  /* NÚT BẤM */
+  .btn-print, .btn-random, .btn-confirm {
     width: 100%;
     padding: 11px;
     margin-top: 10px;
@@ -74,18 +76,21 @@
   .btn-print:hover { background: #004494; }
   .btn-random { background: #e67e22; color: #fff; margin-top: 14px; }
   .btn-random:hover { background: #d35400; }
-  
-  .hint {
-    font-size: 11px;
-    color: #555;
-    margin-top: 10px;
-    line-height: 1.55;
+  .btn-confirm { background: #27ae60; color: #fff; margin-top: 14px; }
+  .btn-confirm:hover { background: #219150; }
+
+  .usage-guide {
+    margin-top: 14px;
+    background: #f4f9f4;
+    border: 1px solid #d4ebd4;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    color: #2c3e50;
+    line-height: 1.5;
   }
-  .hint code {
-    background: #f0f0f0;
-    padding: 1px 4px;
-    border-radius: 3px;
-  }
+  .usage-guide b { color: #27ae60; }
+  .usage-guide span { display: block; margin-bottom: 5px; }
 
   /* ================= GIAO DIỆN THẺ ================= */
   .card-wrapper {
@@ -110,302 +115,96 @@
     print-color-adjust: exact;
   }
 
-  /* 1. NỀN THÂN THẺ CHUYỂN SẮC TRẮNG -> XANH DƯƠNG */
   .card-bg {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #f8fcff 34%,
-      #d9eff9 56%,
-      #8acae7 78%,
-      #4da8d6 93%,
-      #2d8dc2 100%
-    );
+    background: linear-gradient(180deg, #ffffff 0%, #f8fcff 34%, #d9eff9 56%, #8acae7 78%, #4da8d6 93%, #2d8dc2 100%);
   }
 
-  /* 2. NỀN XANH PHẦN HEADER TRƯỜNG */
   .card-header-bg {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 76px;
-    z-index: 2;
+    top: 0; left: 0; right: 0; height: 76px; z-index: 2;
     background: linear-gradient(90deg, #52b3e6 0%, #64bee9 50%, #48a7dc 100%);
   }
 
-  /* 3. HỌA TIẾT TRỐNG ĐỒNG */
   .card-watermark {
-    position: absolute;
-    top: 52%;
-    left: 53%;
-    transform: translate(-50%, -50%);
-    width: 350px;
-    height: 350px;
-    object-fit: contain;
-    opacity: 0.58;
-    mix-blend-mode: multiply;
-    z-index: 3;
-    pointer-events: none;
+    position: absolute; top: 52%; left: 53%;
+    transform: translate(-50%, -50%); width: 350px; height: 350px;
+    object-fit: contain; opacity: 0.58; mix-blend-mode: multiply; z-index: 3; pointer-events: none;
   }
 
-  /* 4. ĐƯỜNG CHỈ XANH - ĐỎ */
   .card-header-divider {
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    height: 2.5px;
-    z-index: 5;
-    background: linear-gradient(
-      90deg,
-      #00529b 0%,
-      #0059a8 62%,
-      #7c1e38 74%,
-      #b91029 85%,
-      #a10c21 100%
-    );
+    position: absolute; top: 76px; left: 0; right: 0; height: 2.5px; z-index: 5;
+    background: linear-gradient(90deg, #00529b 0%, #0059a8 62%, #7c1e38 74%, #b91029 85%, #a10c21 100%);
   }
 
-  /* 5. NỘI DUNG HEADER */
   .card-header-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 76px;
-    z-index: 6;
+    position: absolute; top: 0; left: 0; right: 0; height: 76px; z-index: 6;
   }
 
   .card-logo {
-    position: absolute;
-    left: 28px;
-    top: 9px;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: transparent;
+    position: absolute; left: 28px; top: 9px; width: 58px; height: 58px;
+    border-radius: 50%; overflow: hidden; background: transparent;
   }
-  .card-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.02);
-    display: block;
-  }
+  .card-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); display: block; }
 
   .card-header-text {
-    position: absolute;
-    left: 96px;
-    right: 16px;
-    top: 17px;
-    text-align: center;
-    color: #0d3666;
+    position: absolute; left: 96px; right: 16px; top: 17px; text-align: center; color: #0d3666;
   }
-  .card-header-text .line1 {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.1px;
-    white-space: nowrap;
-  }
-  .card-header-text .line2 {
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.2;
-    margin-top: 6px;
-    letter-spacing: 0.15px;
-    white-space: nowrap;
-  }
+  .card-header-text .line1 { font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .card-header-text .line2 { font-size: 15px; font-weight: 500; line-height: 1.2; margin-top: 6px; white-space: nowrap; }
 
-  /* 6. TIÊU ĐỀ THẺ */
   .card-title {
-    position: absolute;
-    top: 89px;
-    left: 144px;
-    width: 256px;
-    text-align: center;
-    font-size: 18px;
-    font-weight: 700;
-    color: #163b69;
-    letter-spacing: 0.4px;
-    z-index: 6;
+    position: absolute; top: 89px; left: 144px; width: 256px; text-align: center;
+    font-size: 18px; font-weight: 700; color: #163b69; z-index: 6;
   }
 
-  /* 7. CHIP VÀNG */
   .chip-icon {
-    position: absolute;
-    left: 51px;
-    top: 93px;
-    width: 74px;
-    height: 74px;
-    z-index: 6;
-    overflow: visible;
-    pointer-events: none;
+    position: absolute; left: 51px; top: 93px; width: 74px; height: 74px; z-index: 6; pointer-events: none;
   }
-  .chip-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
+  .chip-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-  /* 8. ẢNH CHÂN DUNG 3x4 */
   .photo-box {
-    position: absolute;
-    left: 20px;
-    top: 158px;
-    width: 105px;
-    height: 136px;
-    background: #67bae6;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
-    z-index: 6;
+    position: absolute; left: 20px; top: 158px; width: 105px; height: 136px;
+    background: #67bae6; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; font-weight: 700; text-align: center; z-index: 6;
   }
-  .photo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 
-  /* 9. KHỐI THÔNG TIN SINH VIÊN */
   .info-block {
-    position: absolute;
-    left: 138px;
-    top: 129px;
-    right: 16px;
-    z-index: 6;
-    font-size: 13.5px;
-    line-height: 21.5px;
-    color: #123661;
+    position: absolute; left: 138px; top: 129px; right: 16px; z-index: 6;
+    font-size: 13.5px; line-height: 21.5px; color: #123661;
   }
-  .info-row {
-    display: flex;
-    align-items: baseline;
-  }
-  .info-label {
-    width: 77px;
-    flex-shrink: 0;
-    font-weight: 400;
-    color: #1e4470;
-  }
-  .info-value {
-    font-weight: 700;
-    color: #10325d;
-    text-transform: uppercase;
-    letter-spacing: 0.1px;
-  }
+  .info-row { display: flex; align-items: baseline; }
+  .info-label { width: 77px; flex-shrink: 0; font-weight: 400; color: #1e4470; }
+  .info-value { font-weight: 700; color: #10325d; text-transform: uppercase; }
 
-  /* 10. DÃY SỐ THẺ */
   .card-number {
-    position: absolute;
-    left: 138px;
-    top: 251px;
-    font-size: 21px;
-    font-weight: 700;
-    color: #0e3a66;
-    letter-spacing: 0.45px;
-    z-index: 6;
-    white-space: nowrap;
+    position: absolute; left: 138px; top: 251px; font-size: 21px; font-weight: 700;
+    color: #0e3a66; letter-spacing: 0.45px; z-index: 6; white-space: nowrap;
   }
 
-  /* 11. VALID FROM & GOOD THRU */
   .dates {
-    position: absolute;
-    left: 138px;
-    top: 281px;
-    display: flex;
-    align-items: baseline;
-    gap: 28px;
-    color: #10325d;
-    z-index: 6;
-    white-space: nowrap;
+    position: absolute; left: 138px; top: 281px; display: flex; align-items: baseline; gap: 28px;
+    color: #10325d; z-index: 6; white-space: nowrap;
   }
-  .dates .date-label {
-    font-size: 10.5px;
-    font-weight: 400;
-    letter-spacing: 0.1px;
-  }
-  .dates .date-val {
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-left: 2px;
-  }
+  .dates .date-label { font-size: 10.5px; font-weight: 400; }
+  .dates .date-val { font-size: 11.5px; font-weight: 700; margin-left: 2px; }
 
-  /* 12. DẢI MÀU XANH - ĐỎ ĐÁY THẺ */
   .card-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 11px;
-    z-index: 10;
-    background: linear-gradient(
-      90deg,
-      #004b91 0%,
-      #0056a6 64%,
-      #7c1a34 75%,
-      #bc0e27 85%,
-      #a10a1f 100%
-    );
+    position: absolute; bottom: 0; left: 0; right: 0; height: 11px; z-index: 10;
+    background: linear-gradient(90deg, #004b91 0%, #0056a6 64%, #7c1a34 75%, #bc0e27 85%, #a10a1f 100%);
   }
 
   /* ================= IN ẤN ================= */
   @media print {
     @page { size: A4; margin: 0; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 210mm;
-      height: 297mm;
-      background: #fff;
-    }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .form-container, .btn-print, .btn-random, .hint { display: none !important; }
-
-    .card-wrapper {
-      flex: 0 0 auto;
-      width: 85.6mm;
-      height: 53.98mm;
-      margin: 0;
-      padding: 0;
-      background: none;
-      position: relative;
-      overflow: hidden;
-      border-radius: 3mm;
-    }
-
-    .card {
-      width: 500px;
-      height: 315.3px;
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform: scale(0.64705);
-      transform-origin: top left;
-      border-radius: 0;
-      box-shadow: none;
-    }
+    html, body { margin: 0; padding: 0; width: 210mm; height: 297mm; background: #fff; }
+    body { display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .form-container, .btn-print, .btn-random, .btn-confirm, .usage-guide { display: none !important; }
+    .card-wrapper { flex: 0 0 auto; width: 85.6mm; height: 53.98mm; margin: 0; padding: 0; background: none; position: relative; overflow: hidden; border-radius: 3mm; }
+    .card { width: 500px; height: 315.3px; position: absolute; top: 0; left: 0; transform: scale(0.64705); transform-origin: top left; border-radius: 0; box-shadow: none; }
   }
 </style>
 </head>
@@ -417,7 +216,7 @@
 
     <button class="btn-random" onclick="randomizeData()">🎲 RANDOM THÔNG TIN</button>
 
-    <div class="form-group">
+    <div class="form-group" style="margin-top: 15px;">
       <label>Ảnh thẻ sinh viên (3x4)</label>
       <input type="file" id="inp-photo" accept="image/*" onchange="loadImage(event, 'out-photo', true)">
     </div>
@@ -430,15 +229,15 @@
       <input type="text" id="inp-name" value="PHẠM TÂN TIẾN" oninput="updateCard()">
     </div>
     <div class="form-group">
-      <label>Ngày sinh</label>
+      <label>Ngày sinh (VD: 17/01/2006)</label>
       <input type="text" id="inp-dob" value="17/01/2003" oninput="updateCard()">
     </div>
     <div class="form-group">
-      <label>Lớp</label>
+      <label>Lớp (VD: CQ.62.KIENTRUC)</label>
       <input type="text" id="inp-class" value="CQ.62.KIENTRUC" oninput="updateCard()">
     </div>
     <div class="form-group">
-      <label>Khóa học</label>
+      <label>Khóa học (VD: 2021-2026)</label>
       <input type="text" id="inp-course" value="2021-2026" oninput="updateCard()">
     </div>
     <div class="form-group">
@@ -458,14 +257,14 @@
       <input type="text" id="inp-goodthru" value="12/27" oninput="updateCard()">
     </div>
 
+    <button class="btn-confirm" onclick="confirmGenerate()">✅ XÁC NHẬN TẠO</button>
     <button class="btn-print" onclick="window.print()">🖨️ IN THẺ (CHUẨN 85.6 x 54mm)</button>
 
-    <div class="hint">
-      <b>Đặt cùng thư mục với file HTML:</b><br>
-      - <code>logo.png</code> (hoặc <code>logo.jpg</code>)<br>
-      - <code>bg.png</code> (Họa tiết trống đồng)<br>
-      - <code>chip.png</code> (Chip vàng nền trong)<br>
-      - <code>avatar.jpg</code> (hoặc chọn ảnh trực tiếp ở ô trên)
+    <div class="usage-guide">
+      <b>HƯỚNG DẪN SỬ DỤNG:</b><br>
+      <span>1. <b>Random toàn bộ:</b> Bấm 🎲 <i>RANDOM THÔNG TIN</i>.</span>
+      <span>2. <b>Nhập thủ công:</b> Nhập <i>Họ Tên</i> và <i>Khóa học</i> (hoặc <i>Ngày sinh</i>). <b>Xoá trắng</b> các ô Lớp, Mã SV, Số thẻ, rồi bấm ✅ <i>XÁC NHẬN TẠO</i> để máy tự tính và điền phần còn thiếu.</span>
+      <span>3. <b>In thẻ:</b> Bấm 🖨️ <i>IN THẺ</i> -> Khổ A4, Lề None, Tỷ lệ 100%, Tích "Background graphics".</span>
     </div>
   </div>
 
@@ -537,19 +336,11 @@
 
   <!-- JAVASCRIPT -->
   <script>
-    // Mảng dữ liệu Random
     const ho = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý", "Đinh", "Trương", "Cao", "Mai"];
     const dem = ["Văn", "Thị", "Minh", "Hoàng", "Ngọc", "Thanh", "Quốc", "Gia", "Thu", "Anh", "Đức", "Hữu", "Xuân", "Hồng", "Kim", "Bảo", "Đình", "Phương", "Khánh", "Tuấn"];
     const ten = ["An", "Bình", "Châu", "Dũng", "Dung", "Đạt", "Hà", "Hải", "Hiếu", "Hoa", "Hùng", "Huy", "Khánh", "Lan", "Linh", "Long", "Mai", "Nam", "Nga", "Ngọc", "Nhung", "Phong", "Phúc", "Quân", "Quỳnh", "Sơn", "Tâm", "Thảo", "Thắng", "Thành", "Tiến", "Toàn", "Trang", "Tuấn", "Tú", "Uyên", "Vân", "Việt", "Yến"];
-    
-    // Danh sách mã ngành (đã lọc trùng QLXD)
-    const majors = [
-      "KIENTRUC", "QLXD", "KTCĐT", "KTXD", "GTCC", "LOGISTICS", 
-      "TC-NH", "KTTH", "QTKD", "QTDL&LH", "KTĐ", "CNTT", 
-      "KTVTAI", "CKĐL", "KTOTO", "TĐHĐK", "KTĐTVT", "KTMT"
-    ];
+    const majors = ["KIENTRUC", "QLXD", "KTCĐT", "KTXD", "GTCC", "LOGISTICS", "TC-NH", "KTTH", "QTKD", "QTDL&LH", "KTĐ", "CNTT", "KTVTAI", "CKĐL", "KTOTO", "TĐHĐK", "KTĐTVT", "KTMT"];
 
-    // Hàm lấy số nguyên random trong khoảng [min, max]
     function getRandomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -595,49 +386,93 @@
       reader.readAsDataURL(file);
     }
 
-    // Hàm Random chính
-    function randomizeData() {
-      // Lấy năm hiện tại của thời gian thực
-      const currentYear = new Date().getFullYear();
+    function confirmGenerate() {
+      let courseStr = document.getElementById('inp-course').value.trim();
+      let dobStr = document.getElementById('inp-dob').value.trim();
+      let startYear = null;
 
-      // 1. Random Khoá học (Từ 2020 đến năm hiện tại)
+      const courseMatch = courseStr.match(/\b(20\d{2})\b/);
+      if (courseMatch) {
+        startYear = parseInt(courseMatch[1]);
+      } else if (dobStr) {
+        const dobMatch = dobStr.match(/\b(\d{4})\b/);
+        if (dobMatch) {
+          const dobYear = parseInt(dobMatch[1]);
+          startYear = dobYear + 18;
+        }
+      }
+
+      if (!startYear || isNaN(startYear)) {
+        startYear = new Date().getFullYear();
+      }
+
+      const endYear = startYear + 5;
+      const yearCode = startYear - 1959;
+
+      document.getElementById('inp-course').value = `${startYear}-${endYear}`;
+      document.getElementById('inp-valid').value = `12/${String(startYear % 100).padStart(2, '0')}`;
+      document.getElementById('inp-goodthru').value = `12/${String((endYear + 1) % 100).padStart(2, '0')}`;
+
+      let classStr = document.getElementById('inp-class').value.trim();
+      if (!classStr || !classStr.includes('CQ.')) {
+        const randomMajor = majors[Math.floor(Math.random() * majors.length)];
+        document.getElementById('inp-class').value = `CQ.${yearCode}.${randomMajor}`;
+      } else {
+        document.getElementById('inp-class').value = classStr.replace(/CQ\.\d+\./, `CQ.${yearCode}.`);
+      }
+
+      let idStr = document.getElementById('inp-id').value.trim();
+      if (!idStr || !idStr.startsWith(yearCode.toString())) {
+        const randomSuffix = String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+        document.getElementById('inp-id').value = `${yearCode}510${randomSuffix}`;
+      }
+
+      let cardStr = document.getElementById('inp-cardnum').value.trim();
+      if (!cardStr) {
+        const c1 = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+        const c2 = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+        document.getElementById('inp-cardnum').value = `9704 1502 1${c1} ${c2}`;
+      }
+
+      if (!dobStr) {
+        const bYear = startYear - 18;
+        const bMonth = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+        const bDay = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
+        document.getElementById('inp-dob').value = `${bDay}/${bMonth}/${bYear}`;
+      }
+
+      updateCard();
+    }
+
+    function randomizeData() {
+      const currentYear = new Date().getFullYear();
       const startYear = getRandomInt(2020, currentYear);
-      const endYear = startYear + 5; // 6 năm học (VD: 2021 -> 2026)
-      
-      // 2. Mã niên khoá (xx) = Năm bắt đầu - 1959
+      const endYear = startYear + 5;
       const yearCode = startYear - 1959;
       
-      // 3. Random Họ & Tên
       const fullName = ho[getRandomInt(0, ho.length-1)] + " " + 
                        dem[getRandomInt(0, dem.length-1)] + " " + 
                        ten[getRandomInt(0, ten.length-1)];
       
-      // 4. Random Ngày sinh (Năm sinh = Năm bắt đầu - 18 +- 1)
-      const birthYear = startYear - 18 + getRandomInt(-1, 1);
+      // Đã sửa: Năm sinh luôn = Năm nhập học - 18 (đúng chuẩn 18 tuổi)
+      const birthYear = startYear - 18;
       const birthMonth = getRandomInt(1, 12);
       const birthDay = getRandomInt(1, 28);
       const dob = `${String(birthDay).padStart(2,'0')}/${String(birthMonth).padStart(2,'0')}/${birthYear}`;
       
-      // 5. Random Lớp
       const major = majors[getRandomInt(0, majors.length-1)];
       const className = `CQ.${yearCode}.${major}`;
       
-      // 6. Random Mã SV (xx510zzzzz)
       const idSuffix = String(getRandomInt(0, 99999)).padStart(5, '0');
       const studentId = `${yearCode}510${idSuffix}`;
       
-      // 7. Random Số thẻ (9704 1502 1zzz zzzz)
       const c1 = String(getRandomInt(0, 999)).padStart(3, '0');
       const c2 = String(getRandomInt(0, 9999)).padStart(4, '0');
       const cardNum = `9704 1502 1${c1} ${c2}`;
       
-      // 8. VALID FROM (12/XX - XX là năm bắt đầu)
       const valid = `12/${String(startYear % 100).padStart(2, '0')}`;
-      
-      // 9. GOOD THRU (12/XX - XX là năm kết thúc + 1)
       const goodthru = `12/${String((endYear + 1) % 100).padStart(2, '0')}`;
       
-      // Gán dữ liệu vào form
       document.getElementById('inp-name').value = fullName;
       document.getElementById('inp-dob').value = dob;
       document.getElementById('inp-class').value = className;
@@ -647,7 +482,6 @@
       document.getElementById('inp-valid').value = valid;
       document.getElementById('inp-goodthru').value = goodthru;
       
-      // Cập nhật lên thẻ
       updateCard();
     }
   </script>
